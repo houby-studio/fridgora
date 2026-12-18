@@ -2,8 +2,10 @@
 # build host's own platform ($BUILDPLATFORM) — the build output is plain JavaScript, identical for
 # every target — so only the production `npm ci` runs under emulation, where native modules
 # (sharp, …) must match the target architecture.
-FROM node:24-alpine AS base
-FROM --platform=$BUILDPLATFORM node:24-alpine AS build-base
+# The Node minor is pinned so a rebuild never silently lands on an older runtime from a stale cache;
+# 24.24 is the 2026-12-09 security release (17 CVEs). Dependabot (docker ecosystem) bumps it.
+FROM node:24.24-alpine AS base
+FROM --platform=$BUILDPLATFORM node:24.24-alpine AS build-base
 
 # ----------------------------
 # Stage 1: Install all dependencies

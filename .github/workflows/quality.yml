@@ -215,7 +215,8 @@ jobs:
 
   e2e:
     name: E2E tests (${{ matrix.shard }}/${{ strategy.job-total }})
-    runs-on: ubuntu-latest
+    # Playwright 1.58 has no Chromium build for Ubuntu 26.04 (ubuntu-latest since Dec 2026).
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       # One red shard must not cancel the others — the summary should list every failure.
@@ -280,7 +281,8 @@ jobs:
   e2e-auth-matrix:
     name: E2E auth matrix
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    # Playwright 1.58 has no Chromium build for Ubuntu 26.04 (ubuntu-latest since Dec 2026).
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: read
