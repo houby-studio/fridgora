@@ -142,7 +142,13 @@ export default defineConfig({
   ],
 
   hooks: {
-    init: [indexEntities(), indexPages({ framework: 'vue3' })],
+    init: [
+      indexEntities(),
+      // @adonisjs/inertia 4.x types the hook's first argument without the assembler's newer
+      // `CodeGen` parent. The hook ignores that argument, so only the type is behind; the cast
+      // can go with @adonisjs/inertia 5 (which needs Inertia 3).
+      indexPages({ framework: 'vue3' }) as unknown as ReturnType<typeof indexEntities>,
+    ],
     buildStarting: [() => import('@adonisjs/vite/build_hook')],
   },
 })

@@ -28,8 +28,7 @@ async function post<T>(body: Record<string, unknown>): Promise<T> {
     body: JSON.stringify(body),
   })
   const json = (await response.json().catch(() => null)) as
-    | (T & { message?: string; errors?: { message: string }[] })
-    | null
+    (T & { message?: string; errors?: { message: string }[] }) | null
   if (!response.ok) {
     throw new Error(json?.errors?.[0]?.message ?? json?.message ?? 'failed')
   }

@@ -13,7 +13,7 @@ Thanks for wanting to help! Bug reports, ideas, translations, docs and code are 
 ## Setting up
 
 The [README](README.md#-development) gets a development instance running in a few minutes. You need
-Node.js 24 and Docker (for PostgreSQL and Mailpit).
+Node.js 26 (24 works too) and Docker (for PostgreSQL and Mailpit).
 
 ## Making a change
 

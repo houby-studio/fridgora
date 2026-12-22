@@ -152,9 +152,7 @@ function focusTextControl(target: any) {
     return
   }
   const field = root?.querySelector('input, textarea') as
-    | HTMLInputElement
-    | HTMLTextAreaElement
-    | null
+    HTMLInputElement | HTMLTextAreaElement | null
   field?.focus()
 }
 
