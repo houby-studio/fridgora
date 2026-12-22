@@ -27,9 +27,7 @@ import {
 export type BackgroundMode = 'auto' | BackgroundRemovalMethod
 
 export type ProductImageErrorCode =
-  | 'image_unreadable'
-  | 'image_background_method_unavailable'
-  | 'image_stored_missing'
+  'image_unreadable' | 'image_background_method_unavailable' | 'image_stored_missing'
 
 export const BACKGROUND_MODES: BackgroundMode[] = ['auto', 'none', 'flood', 'rembg', 'cloudflare']
 export const ROTATE_MODES: RotateMode[] = ['auto', 'none', 'cw', 'ccw']

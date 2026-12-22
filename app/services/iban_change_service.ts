@@ -6,8 +6,7 @@ import type User from '#models/user'
 import IbanChangeToken from '#models/iban_change_token'
 
 export type IbanConsumeResult =
-  | { ok: true; user: User }
-  | { ok: false; reason: 'invalid' | 'expired' }
+  { ok: true; user: User } | { ok: false; reason: 'invalid' | 'expired' }
 
 export default class IbanChangeService {
   private tokenHash(token: string) {

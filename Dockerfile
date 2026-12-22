@@ -3,9 +3,10 @@
 # every target — so only the production `npm ci` runs under emulation, where native modules
 # (sharp, …) must match the target architecture.
 # The Node minor is pinned so a rebuild never silently lands on an older runtime from a stale cache;
-# 24.24 is the 2026-12-09 security release (17 CVEs). Dependabot (docker ecosystem) bumps it.
-FROM node:24.24-alpine AS base
-FROM --platform=$BUILDPLATFORM node:24.24-alpine AS build-base
+# 26 is the active LTS line and 26.15 carries the December 2026 security fixes. Dependabot (docker
+# ecosystem) bumps it.
+FROM node:26.15-alpine AS base
+FROM --platform=$BUILDPLATFORM node:26.15-alpine AS build-base
 
 # ----------------------------
 # Stage 1: Install all dependencies

@@ -180,7 +180,7 @@ and end-to-end tests:
 ./check.sh
 ```
 
-**Built with** [AdonisJS 7](https://adonisjs.com/) on Node.js 24, PostgreSQL 18,
+**Built with** [AdonisJS 7](https://adonisjs.com/) on Node.js 26, PostgreSQL 18,
 [Vue 3](https://vuejs.org/), [Inertia.js](https://inertiajs.com/) and
 [PrimeVue](https://primevue.org/) — TypeScript end to end, tested with
 [Japa](https://japa.dev/) and [Playwright](https://playwright.dev/).

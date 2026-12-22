@@ -25,7 +25,7 @@ permissions:
   contents: read
 
 env:
-  NODE_VERSION: '24'
+  NODE_VERSION: '26'
   # Must match the length of the `shard` list in the e2e job matrix.
   E2E_SHARDS: 6
   # Which runs publish an image: pushes (master, release tags) and pull requests from this
@@ -78,10 +78,10 @@ jobs:
             echo "The checks run in parallel; the image waits for all of them, the summary for everything."
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
@@ -158,10 +158,10 @@ jobs:
       APP_URL: http://localhost:3334
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
@@ -185,7 +185,7 @@ jobs:
           test -s test-results/junit-japa.xml
 
       - name: Publish Japa test results
-        uses: mikepenz/action-junit-report@v4
+        uses: mikepenz/action-junit-report@v5
         if: always()
         with:
           report_paths: 'test-results/junit-japa.xml'
@@ -230,10 +230,10 @@ jobs:
       MAILPIT_API_URL: http://localhost:8025
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
@@ -295,10 +295,10 @@ jobs:
       MAILPIT_API_URL: http://localhost:8025
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
@@ -320,7 +320,7 @@ jobs:
           test -s test-results/junit-e2e-auth-matrix.xml
 
       - name: Publish Playwright Auth Matrix results
-        uses: mikepenz/action-junit-report@v4
+        uses: mikepenz/action-junit-report@v5
         if: always()
         with:
           report_paths: 'test-results/junit-e2e-auth-matrix.xml'
@@ -387,25 +387,25 @@ jobs:
       pull-requests: write # required to post PR annotations
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: scripts/ci
 
-      # Node 24 runs the TypeScript script directly (type stripping), so no npm ci here.
+      # Node runs the TypeScript script directly (type stripping), so no npm ci here.
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
 
       - name: Download JUnit reports
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           pattern: junit-*
           path: reports
 
       # The shards each wrote a partial junit-e2e.xml; one check run covers all of them.
       - name: Publish Playwright E2E results
-        uses: mikepenz/action-junit-report@v4
+        uses: mikepenz/action-junit-report@v5
         if: always()
         with:
           report_paths: 'reports/junit-e2e-[0-9]*/junit-e2e.xml'

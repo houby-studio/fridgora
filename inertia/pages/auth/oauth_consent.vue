@@ -78,8 +78,11 @@ function stopImpersonation() {
           {{ t('auth.oauth_consent_intro_before') }}
           <strong class="text-zinc-100">{{ clientName }}</strong>
           {{ t('auth.oauth_consent_intro_after') }}
-          <strong class="text-zinc-100">{{ account?.displayName }}</strong
-          ><template v-if="account?.email"> ({{ account.email }})</template>.
+          <strong class="text-zinc-100">{{ account?.displayName }}</strong><template
+            v-if="account?.email"
+          >
+            ({{ account.email }})</template
+          >.
         </p>
         <p class="text-xs text-zinc-400">
           {{ t('auth.oauth_consent_client_note', { client: clientName ?? '' }) }}
