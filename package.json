@@ -98,7 +98,7 @@
     "@adonisjs/shield": "^9.0.1",
     "@adonisjs/static": "^2.0.2",
     "@adonisjs/vite": "^5.1.1",
-    "@inertiajs/vue3": "^2.3.29",
+    "@inertiajs/vue3": "^3.12.0",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "@primeuix/styled": "^0.7.4",
     "@primeuix/themes": "^2.0.3",
